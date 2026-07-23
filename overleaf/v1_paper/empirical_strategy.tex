@@ -1,1 +1,96 @@
 \section{Empirical Strategy}
+
+\subsection*{Recruitment of SMIs}
+
+We study whether micro SMIs can be recruited to increase their followers' awareness and knowledge of misinformation, and in turn alter their online behaviors. We investigate this question by partnering with Africa Check to recruit SMIs to disseminate digital literacy training materials and fact checks to their followers.
+
+Small-scale SMIs in Kenya and South Africa were first identified using the academic Twitter API, which allowed us to collect information on all public Twitter accounts. These SMIs were screened according to three inclusion criteria. The first criterion is location. Having tracked all tweets based in Kenya and South Africa for approximately a year, we selected handles that explicitly referenced one of those countries as the user's location. Thus, we excluded profiles that did not have a study country as their location. The second criterion is the popularity of Twitter users. We \textit{initially} selected users with more than the country's average number of followers among our sample of Twitter users in Kenya (4,490) and South Africa (3,266) at the time of SMI selection. The third criterion is whether the individual engages in high-quality news sharing. To this end, we retrieved the information shared by the users during a fixed period. Using a list of reputable media outlets in each country validated by Africa Check, we identified posts that contain links to a high-quality news article or fact-check and \textit{initially} kept only users who had made at least one such post. 
+
+%In practice, our lists of micro SMIs comprise mostly journalists and social activists in each country. A natural concern with this pool of influencers is the possibility of floor effects, given that these influencers usually share high-quality information and their followers probably have higher social media literacy and are already less susceptible to misinformation. While this is a reasonable concern, Africa Check was unwilling to recruit potential misinformers to disseminate the intervention content. Nevertheless, it remains unclear whether even the followers of more credible influencers possess sufficient social media literacy, while they are also the most likely to take up the intervention information. 
+
+Our inclusion criteria yielded an initial sample of 732 SMIs from Kenya and 1,309 from South Africa. Africa Check then vetted these potential SMIs, filtering those they did not think would be good ambassadors for their institutions, leaving a sample of around 150 potential SMIs across both countries. Finally, the fact-checkers approached these potential SMIs to gauge interest in participating in the study. 
+
+Due to the small sample of potential SMIs and even smaller yield, we revisited our sampling decisions. We relaxed the second and third inclusion criteria. We allowed for potential SMIs that were below, but close to, the threshold of the country's average number of followers and had at least 2,000 followers. We removed the constraint that the users made at least one post that contained links to a high-quality news article or fact check. Moreover, Africa Check recruited SMIs through Twitter ads, which we also ensured had sufficient followers after Africa Check vetted them.  
+
+Ultimately, we recruited a total of 302 SMIs across both countries in what we denote three phases: \textbf{pilot} (40), \textbf{first batch} (152), and \textbf{second batch} (110).\footnote{Out of the 40 SMIs recruited for the pilot, 20 SMIs corresponded to each country. Out of the 152 SMIs recruited for the first batch, 76 SMIs corresponded to each country. Out of the 110 SMIs recruited for the second batch, 58 SMIs corresponded to Kenya and 52 corresponded to South Africa.}  Table \ref{tab:reports_tab} summarizes the distribution of recruited SMIs in each phase and country by recruitment criteria. 
+
+\begin{table}[ht]
+\centering 
+\caption{Distribution of SMIs according to recruitment strategy \label{tab:reports_tab}} \vspace{-1em}
+\scalebox{0.9}{
+\begin{tabular}{llcccc}\\
+  \toprule
+  \multicolumn{2}{c}{ } & \multicolumn{4}{c}{Recruitment Criteria} \\
+\cmidrule(l{3pt}r{3pt}){3-6} 
+ Phase & Country & Both & Only Popularity & Only News Sharing  & Twitter Ads  \\
+\midrule
+Pilot & Kenya & 20 & 0 & 0 & 0 \\ 
+& South Africa & 20 & 0 & 0 & 0 \\ 
+&&&&&\\ 
+First Batch & Kenya & 47 & 11 & 18  & 0\\ 
+& South Africa & 14 & 34 & 28 & 0 \\ 
+&&&&&\\
+Second Batch & Kenya & 3 & 2 & 4 & 49\\ 
+& South Africa & 3 & 21  & 12  & 16\\ 
+\midrule
+Mean [Followers] &  & 31,497.551 & 14,607.706 & 2,873.952 & 10,985.446 \\ 
+Std. Dev. [Followers] &  & 55,361.358 & 18,352.048 & 695.712 & 30,804.893 \\ 
+  \bottomrule \multicolumn{6}{l} {\parbox[t]{18cm}{ \footnotesize{\textit{Notes:} This table presents the distribution of SMIs at each phase and country by recruitment criteria. Column 1 and 2 refers to the phases of the intervention and the country of origin of the SMIs. Columns 3-7 present the number of SMIs obtained by each inclusion criteria. Column 3 shows the SMIs that complied with both the popularity and high-quality news-sharing criteria, meaning those SMIs that shared at least one high-quality news or fact check and had more than 4,490 followers in Kenya and more than 3,265 followers in South Africa. Column 4 shows all SMIs with more than the average number of followers in each country but who did not share any news or fact checks. Column 5 shows all SMIs that shared at least one news or fact check and had more than 2,000 followers but less than the average number of followers in each country. Column 5 shows all SMIs recruited through Twitter Ads.}}}
+\end{tabular}
+}
+\end{table}
+
+In practice, our lists of micro SMIs comprise mostly journalists and social activists in each country. A natural concern with this pool of SMIs is the possibility of floor effects, given that these SMIs usually share high-quality information and their followers probably have higher social media literacy and are already less susceptible to misinformation. While this is a reasonable concern, Africa Check was understandably unwilling to recruit potential misinformers to disseminate the content of the intervention. Nevertheless, it remains unclear whether even the followers of relatively credible SMIs possess sufficient social media literacy, while they may also be particularly receptive to intervention content. 
+
+\subsection*{Treatments and randomization}
+
+\subsubsection*{SMI treatment}
+
+Upon enrollment into the study, we randomized half of the SMIs within each country to receive the \textit{treatment} condition;\footnote{See randomization details in Appendix section \ref{app:inf_rand}.} the other half served as the \textit{control} group. 
+
+Treated SMIs were encouraged to share two types of content with their followers through their Twitter account each week: (i) an informative video produced by Africa Check that aimed to increase media literacy; and (ii) one fact-check produced by Africa Check pertaining to their country. These prebunking and debunking efforts were designed to be complements and were disseminated by treated SMIs for a period of eight weeks. The SMIs received small payments for their time and internet data costs. However, the SMIs were \textit{not} contracted based on actually sharing the provided materials. In contrast, SMIs assigned to the \textit{control} group were asked not to share content by Africa Check. Consequently, followers of control SMIs were very unlikely to receive the information disseminated by treated SMIs, since such content was not widespread on social media. We discuss below how we handle the potential overlap in the sets of followers between treated and control SMIs. 
+
+\subsubsection*{Ads treatment}
+
+We additionally sought to compare whether micro SMIs are more effective than regular social media ads in ensuring that fact-checking messages reach, and are internalized by, users. To assess this, we cross-randomized some of the followers,\footnote{See randomization details in Appendix section \ref{app:foll_rand}.} irrespective of whether they followed treated or control SMIs, into two groups. The first \textit{ads} group received targeted social media ads that delivered Africa Check's videos and fact-checks. These ads were disseminated using Twitter's ad targeting tool around the same days that treated SMIs were asked to promote Africa Check's weekly content. The second \textit{no ads} group was not targeted with ads.  
+
+Importantly, we mainly targeted Twitter ads to followers who we identified as having very strong or strong ties with at least one SMI, which are roughly 7\% of the followers, and a randomly selected 1\% share of followers with weak ties to SMIs. We define a tie as very strong when a follower liked \textit{and} replied to content shared by an SMI approximately a year before the intervention began, a strong tie when a follower liked \textit{or} replied to content shared by the SMI before the intervention began, and a weak tie when a follower did previously not interact with the SMI. The logic of restricting ads to followers with very strong and strong ties reflected the difficulty of targeting a meaningful share of followers without a considerable budget and that SMIs were unlikely to reach all their followers. We primarily targeted strong and very strong ties with ads to approximate the likelihood that the Twitter algorithm is much more likely to show the SMI posts to followers with stronger ties.\footnote{We will verify the assumption that strong and very strong ties are more likely to receive SMI posts.} Thus, our data collection efforts also focused on collecting user data of strong and very strong ties. This was also due to the limited tokens we had for the Twitter API while it was free for academics, and how slow it has been to scrape the remainder of the posts and interactions once Twitter changed its pricing strategy.
+
+We created and uploaded lists of followers assigned to be treated with Twitter ads. Not all users are always uploaded, so successfully uploaded lists may be smaller than the original uploaded lists. Moreover, Twitter might not target all users who are included in the successfully uploaded lists. Out of 73,363 targeted followers, 36,459 (50\%) were successfully targeted with ads in the first batch, and out of 34,403 targeted followers, 25,680 (75\%) were successfully targeted with ads in the second batch.
+
+\subsubsection*{Overview of intervention}
+
+In sum, followers of SMIs participating in the study were, at random, either (1) treated with information from one or more SMIs they followed, (2) treated with information from ads, (3) treated with both, or (4) assigned to receive no information as part of this intervention.
+
+Following the recruitment and randomization of SMIs and followers, the intervention then proceeded as follows. Over the course of eight weeks, treated SMIs in each phase of the intervention received materials from Africa Check twice a week and were encouraged to tweet about these materials to their followers. The research team tracked selected SMI followers' social media activity throughout the eight weeks of treatment and four weeks after.
+
+Tables \ref{tab:KE_1} to \ref{tab:SA_3} show the content of the intervention in Kenya and South Africa.  All SMI posts included the hashtag \#FactsMatter. Following the findings from \cite{bowlesetal2022}, they use empathetic language that highlights that it is understandable that fears led people to fall for and share misinformation. Moreover, they prime shared values and social images, such as highlighting the importance of fact-checking before sharing to protect friends and family.
+
+\section*{Estimation}
+
+We estimate whether treated social media influencers changed the online behavior of their followers. Our main analysis uses followers in the first batch who were linked to a single experimental SMI. This sample provides the cleanest treatment contrast: each follower is associated with one experimental influencer, and treatment is defined by whether that influencer was assigned to disseminate the intervention content.
+
+We estimate this design for two follower populations. The first includes all followers linked to a single experimental SMI. The second restricts the sample to strong followers, defined as users who had engaged with the SMI before the intervention. This restriction is substantively important because prior engagement is a proxy for the likelihood that followers would encounter the SMI's posts organically. We therefore use the strong-follower sample throughout the SMI analyses, both for followers linked to a single SMI and for followers linked to multiple SMIs. Finally, all specifications are estimated on active, plausibly human accounts. We retain followers with at least one baseline post and exclude accounts in the top 5\% of the baseline posting distribution, whose activity levels are unlikely to reflect ordinary human use.\footnote{We classify followers above the 95th percentile of baseline posting volume as likely automated accounts.}
+
+For follower $f$, we aggregate each outcome over the treatment period and estimate
+\begin{equation}
+\label{eq:main_single_smi}
+    Y_f = \tau T_f + \gamma Y_f^{pre} + \lambda_c + \lambda_b + \varepsilon_f,
+\end{equation}
+where $Y_f$ is the post-treatment outcome, $Y_f^{pre}$ is the corresponding pre-treatment outcome, $T_f$ indicates that the SMI followed by user $f$ was assigned to treatment, $\lambda_c$ are country fixed effects, and $\lambda_b$ are batch fixed effects. In the first-batch specification, batch fixed effects are absorbed by the sample restriction; they enter when we repeat the analysis for pooled batches. The coefficient $\tau$ is the intent-to-treat effect of one SMI being assigned to treatment on the subsequent online behavior of that SMI's followers.
+
+We also estimate a specification for followers connected to more than one experimental SMI. This analysis asks whether each additional treated SMI followed by a user changes that user's behavior:
+\begin{equation}
+\label{eq:multiple_smi}
+    Y_f = \tau^{M} T^{total}_f + \gamma Y_f^{pre} + \alpha_{N_f} + \lambda_c + \lambda_b + \boldsymbol{\theta}'\mathbf{Z}_f + \varepsilon_f,
+\end{equation}
+where $T^{total}_f$ is the number of followed experimental SMIs assigned to treatment, $N_f$ is the total number of experimental SMIs followed, and $\alpha_{N_f}$ are fixed effects for the number of experimental SMIs followed. The vector $\mathbf{Z}_f$ includes interactions between treatment assignment and exposure strata, allowing the relationship between assignment and realized exposure to vary with the number of experimental SMIs followed. We weight observations by the inverse of the number of experimental SMIs followed so that users connected to many experimental SMIs do not mechanically dominate the estimate. This specification tests whether the results for followers of one SMI also appear among users with several possible exposure channels. Inference for the SMI-based specifications uses randomization inference with 1,000 pseudo-treatment assignments.
+
+We also estimate the effect of paid Twitter ads that disseminated the same Africa Check content. Because ads were randomized at the individual level, we estimate
+\begin{equation}
+\label{eq:ads}
+    Y_f = \tau^{A} Ads_f + \gamma Y_f^{pre} + \lambda_b + \varepsilon_f,
+\end{equation}
+where $Ads_f$ indicates assignment to receive Africa Check's ads and $\lambda_b$ are ads-randomization-block fixed effects. We report heteroskedasticity-robust standard errors for this specification.
+
+Our main figures report first-batch estimates for followers linked to a single experimental SMI, with outcomes aggregated over the treatment period. We present the same specification for the strong-follower sample and repeat the strong-follower restriction in the multiple-SMI specification. Finally, we assess robustness and scope in four ways. First, since our preferred transformation is $log(y+1)$, and due to the presence of 0s in the outcome and an extensive margin, we estimate the main results using the \cite{ChenRoth} transformation. Second, we estimate dynamic versions of the specifications separately for Weeks 1--4, Weeks 5--8, and Weeks 9--12. Third, we repeat the aggregate specifications for the second batch and for the two batches pooled.
