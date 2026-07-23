@@ -72,11 +72,13 @@ write_restriction_table <- function(results_df, file_stub, caption, label, treat
 extensive_results <- run_extensive_balance_analysis(
   data = prepare_extensive_attrition_sample(
     apply_current_restrictions = FALSE,
+    strong_only = FALSE,
     initial_path = initial_path
   ),
   outcome_vars = names(sample_restriction_labels),
   initial_path = initial_path,
-  n_permutations = 1000
+  n_permutations = 1000,
+  allow_missing_original = TRUE
 )
 
 write_restriction_table(
@@ -87,8 +89,8 @@ write_restriction_table(
   treatment_label = "Treated SMI",
   notes = paste(
     "Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, and the second outcome indicates whether a user made more than zero baseline posts.",
-    "The one-influencer extensive sample definition is retained, but these two restriction outcomes are not imposed before estimation.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The one-influencer extensive sample definition is retained, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
   spec_rows = list(
@@ -98,14 +100,48 @@ write_restriction_table(
   )
 )
 
-intensive_results <- run_intensive_balance_analysis(
-  data = prepare_intensive_attrition_sample(
+extensive_strong_results <- run_extensive_balance_analysis(
+  data = prepare_extensive_attrition_sample(
     apply_current_restrictions = FALSE,
+    strong_only = TRUE,
     initial_path = initial_path
   ),
   outcome_vars = names(sample_restriction_labels),
   initial_path = initial_path,
-  n_permutations = 1000
+  n_permutations = 1000,
+  allow_missing_original = TRUE
+)
+
+write_restriction_table(
+  results_df = extensive_strong_results,
+  file_stub = "sample_restrictions_extensive_strong",
+  caption = "Balance of current sample restrictions: extensive specification, strong-follower sample",
+  label = "tab:sample_restrictions_extensive_strong",
+  treatment_label = "Treated SMI",
+  notes = paste(
+    "Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions in the strong-follower sample.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The one-influencer and strong-follower sample definitions are retained, but these restriction outcomes are not imposed before estimation.",
+    "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
+  ),
+  spec_rows = list(
+    list(label = "One-influencer sample", value = "Yes"),
+    list(label = "Strong-follower sample", value = "Yes"),
+    list(label = "Country and batch FE", value = "Yes"),
+    list(label = "Permutation-based SE", value = "Yes")
+  )
+)
+
+intensive_results <- run_intensive_balance_analysis(
+  data = prepare_intensive_attrition_sample(
+    apply_current_restrictions = FALSE,
+    strong_only = FALSE,
+    initial_path = initial_path
+  ),
+  outcome_vars = names(sample_restriction_labels),
+  initial_path = initial_path,
+  n_permutations = 1000,
+  allow_missing_original = TRUE
 )
 
 write_restriction_table(
@@ -116,8 +152,8 @@ write_restriction_table(
   treatment_label = "Additional treated SMI",
   notes = paste(
     "Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on indicators for satisfying the current intensive-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, and the second outcome indicates whether a user made more than zero baseline posts.",
-    "The intensive sample keeps the same influencer-count restriction as the main regressions, but these two restriction outcomes are not imposed before estimation.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The intensive sample keeps the same influencer-count restriction as the main regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
   spec_rows = list(
@@ -128,12 +164,47 @@ write_restriction_table(
   )
 )
 
+intensive_strong_results <- run_intensive_balance_analysis(
+  data = prepare_intensive_attrition_sample(
+    apply_current_restrictions = FALSE,
+    strong_only = TRUE,
+    initial_path = initial_path
+  ),
+  outcome_vars = names(sample_restriction_labels),
+  initial_path = initial_path,
+  n_permutations = 1000,
+  allow_missing_original = TRUE
+)
+
+write_restriction_table(
+  results_df = intensive_strong_results,
+  file_stub = "sample_restrictions_intensive_strong",
+  caption = "Balance of current sample restrictions: intensive specification, strong-follower sample",
+  label = "tab:sample_restrictions_intensive_strong",
+  treatment_label = "Additional treated SMI",
+  notes = paste(
+    "Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on indicators for satisfying the current intensive-analysis sample restrictions in the strong-follower sample.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The intensive sample keeps the same influencer-count and strong-follower restrictions as the main regressions, but these restriction outcomes are not imposed before estimation.",
+    "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
+  ),
+  spec_rows = list(
+    list(label = "Influencer-count restriction (< 9)", value = "Yes"),
+    list(label = "Strong-follower sample", value = "Yes"),
+    list(label = "Total-followed, country, and batch FE", value = "Yes"),
+    list(label = "Interaction controls", value = "Yes"),
+    list(label = "Permutation-based SE", value = "Yes")
+  )
+)
+
 ads_results <- run_ads_balance_analysis(
   data = prepare_ads_attrition_sample(
     apply_current_restrictions = FALSE,
+    strong_only = FALSE,
     initial_path = initial_path
   ),
-  outcome_vars = names(sample_restriction_labels)
+  outcome_vars = names(sample_restriction_labels),
+  allow_missing = TRUE
 )
 
 write_restriction_table(
@@ -144,12 +215,42 @@ write_restriction_table(
   treatment_label = "Ads treatment",
   notes = paste(
     "Columns report the effect of ads treatment on indicators for satisfying the current ads-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, and the second outcome indicates whether a user made more than zero baseline posts.",
-    "The ads sample keeps the same influencer-count restriction as the main regressions, but these two restriction outcomes are not imposed before estimation.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The ads sample keeps the same influencer-count restriction as the main regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are heteroskedasticity-robust."
   ),
   spec_rows = list(
     list(label = "Influencer-count restriction (< 9)", value = "Yes"),
+    list(label = "Stratification block FE", value = "Yes"),
+    list(label = "Permutation-based SE", value = "No")
+  )
+)
+
+ads_strong_results <- run_ads_balance_analysis(
+  data = prepare_ads_attrition_sample(
+    apply_current_restrictions = FALSE,
+    strong_only = TRUE,
+    initial_path = initial_path
+  ),
+  outcome_vars = names(sample_restriction_labels),
+  allow_missing = TRUE
+)
+
+write_restriction_table(
+  results_df = ads_strong_results,
+  file_stub = "sample_restrictions_ads_strong",
+  caption = "Balance of current sample restrictions: ads specification, strong-follower sample",
+  label = "tab:sample_restrictions_ads_strong",
+  treatment_label = "Ads treatment",
+  notes = paste(
+    "Columns report the effect of ads treatment on indicators for satisfying the current ads-analysis sample restrictions in the strong-follower sample.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The ads sample keeps the same influencer-count and strong-follower restrictions as the corresponding regressions, but these restriction outcomes are not imposed before estimation.",
+    "Standard errors are heteroskedasticity-robust."
+  ),
+  spec_rows = list(
+    list(label = "Influencer-count restriction (< 9)", value = "Yes"),
+    list(label = "Strong-follower sample", value = "Yes"),
     list(label = "Stratification block FE", value = "Yes"),
     list(label = "Permutation-based SE", value = "No")
   )

@@ -80,8 +80,7 @@ treatment_info_vars <- c(
   "t_strong", "t_weak", "t_neither",
   "c_t_strong_total", "c_t_weak_total", "c_t_neither_total",
   "total_treated", "total_influencers",
-  "below_p90",
-  "dummy_second", "dummy_third"
+  "below_p90"
 )
 
 optional_info_vars <- c("strat_block1", "strat_block2")
@@ -97,20 +96,6 @@ baseline_keys <- bind_rows(
     mutate(pais = "SA")
 ) |>
   select(follower_id, username, pais, batch_id) |>
-  distinct()
-
-attrition <- read_parquet(file.path(analysis_root, "attrition.parquet")) |>
-  mutate(batch_id = "b2")
-
-attrition_flags <- baseline_keys |>
-  left_join(attrition, by = c("username", "pais", "batch_id")) |>
-  transmute(
-    follower_id,
-    pais,
-    batch_id,
-    dummy_second = ifelse(!is.na(dummy_attrition) & pais == "SA" & dummy_attrition == 1, 1, 0),
-    dummy_third = ifelse(!is.na(dummy_attrition) & dummy_attrition == 1, 1, 0)
-  ) |>
   distinct()
 
 # 4.0 Helpers
@@ -138,11 +123,6 @@ load_stage_verifiability <- function(stage) {
     initial_path = initial_path
   ) |>
     left_join(belp90, by = c("follower_id", "batch_id", "pais")) |>
-    left_join(attrition_flags, by = c("follower_id", "pais", "batch_id")) |>
-    mutate(
-      dummy_second = coalesce(dummy_second, 0),
-      dummy_third = coalesce(dummy_third, 0)
-    ) |>
     filter(below_p90 == 1) |>
     filter(total_influencers == 1) |>
     filter(n_posts_base > n_posts_thr)

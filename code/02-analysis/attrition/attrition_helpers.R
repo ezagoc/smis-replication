@@ -35,7 +35,8 @@ attrition_outcome_labels <- c(
 
 sample_restriction_labels <- c(
   below_p90 = "Within current percentile sample",
-  positive_baseline_posts = "Users with >0 baseline posts"
+  positive_baseline_posts = "Users with >0 baseline posts",
+  current_percentile_or_positive_baseline = "Current percentile sample OR >0 baseline posts"
 )
 
 attrition_table_batch_order <- c("b1", "b2")
@@ -96,30 +97,27 @@ add_sample_restriction_outcomes <- function(data) {
   data |>
     mutate(
       below_p90 = ifelse(is.na(below_p90), NA_real_, as.numeric(below_p90)),
-      positive_baseline_posts = as.numeric(n_posts_base > 0)
+      positive_baseline_posts = as.numeric(n_posts_base > 0),
+      current_percentile_or_positive_baseline = as.numeric(
+        (!is.na(below_p90) & below_p90 == 1) | n_posts_base > 0
+      )
     )
 }
 
-prepare_extensive_attrition_sample <- function(apply_current_restrictions = TRUE, initial_path = repo_initial_path()) {
+prepare_extensive_attrition_sample <- function(
+  apply_current_restrictions = TRUE,
+  strong_only = FALSE,
+  initial_path = repo_initial_path()
+) {
   data <- load_stage1_analysis_frame(initial_path) |>
     attach_attrition_outcomes(initial_path) |>
     add_sample_restriction_outcomes() |>
     filter(total_influencers == 1)
 
-  if (apply_current_restrictions) {
+  if (strong_only) {
     data <- data |>
-      filter(below_p90 == 1) |>
-      filter(n_posts_base > 0)
+      filter(c_t_strong_total > 0)
   }
-
-  data
-}
-
-prepare_intensive_attrition_sample <- function(apply_current_restrictions = TRUE, initial_path = repo_initial_path()) {
-  data <- load_stage1_analysis_frame(initial_path) |>
-    attach_attrition_outcomes(initial_path) |>
-    add_sample_restriction_outcomes() |>
-    filter(total_influencers < 9)
 
   if (apply_current_restrictions) {
     data <- data |>
@@ -130,11 +128,44 @@ prepare_intensive_attrition_sample <- function(apply_current_restrictions = TRUE
   data
 }
 
-prepare_ads_attrition_sample <- function(apply_current_restrictions = TRUE, initial_path = repo_initial_path()) {
+prepare_intensive_attrition_sample <- function(
+  apply_current_restrictions = TRUE,
+  strong_only = FALSE,
+  initial_path = repo_initial_path()
+) {
   data <- load_stage1_analysis_frame(initial_path) |>
     attach_attrition_outcomes(initial_path) |>
     add_sample_restriction_outcomes() |>
     filter(total_influencers < 9)
+
+  if (strong_only) {
+    data <- data |>
+      filter(c_t_strong_total > 0)
+  }
+
+  if (apply_current_restrictions) {
+    data <- data |>
+      filter(below_p90 == 1) |>
+      filter(n_posts_base > 0)
+  }
+
+  data
+}
+
+prepare_ads_attrition_sample <- function(
+  apply_current_restrictions = TRUE,
+  strong_only = FALSE,
+  initial_path = repo_initial_path()
+) {
+  data <- load_stage1_analysis_frame(initial_path) |>
+    attach_attrition_outcomes(initial_path) |>
+    add_sample_restriction_outcomes() |>
+    filter(total_influencers < 9)
+
+  if (strong_only) {
+    data <- data |>
+      filter(c_t_strong_total > 0)
+  }
 
   if (apply_current_restrictions) {
     data <- data |>
@@ -226,7 +257,13 @@ batch_result_frame <- function(batch_name, outcome_vars, control_means) {
   )
 }
 
-extract_extensive_point_estimates <- function(data, outcome_vars, context_label = "", allow_missing = FALSE) {
+extract_extensive_point_estimates <- function(
+  data,
+  outcome_vars,
+  context_label = "",
+  allow_missing = FALSE,
+  warn_missing = TRUE
+) {
   estimates <- map_dbl(outcome_vars, function(outcome_var) {
     fmla <- as.formula(paste0(outcome_var, " ~ total_treated | pais + batch_id"))
 
@@ -243,7 +280,9 @@ extract_extensive_point_estimates <- function(data, outcome_vars, context_label 
       )
 
       if (allow_missing) {
-        warning(detail, call. = FALSE)
+        if (warn_missing) {
+          warning(detail, call. = FALSE)
+        }
         return(NA_real_)
       }
 
@@ -264,7 +303,9 @@ extract_extensive_point_estimates <- function(data, outcome_vars, context_label 
       )
 
       if (allow_missing) {
-        warning(detail, call. = FALSE)
+        if (warn_missing) {
+          warning(detail, call. = FALSE)
+        }
         return(NA_real_)
       }
 
@@ -278,7 +319,14 @@ extract_extensive_point_estimates <- function(data, outcome_vars, context_label 
     as_tibble()
 }
 
-extract_intensive_point_estimates <- function(data, outcome_vars, int_cols, context_label = "", allow_missing = FALSE) {
+extract_intensive_point_estimates <- function(
+  data,
+  outcome_vars,
+  int_cols,
+  context_label = "",
+  allow_missing = FALSE,
+  warn_missing = TRUE
+) {
   int_part <- paste(int_cols, collapse = " + ")
   rhs_controls <- paste(c("total_treated", int_part), collapse = " + ")
 
@@ -305,7 +353,9 @@ extract_intensive_point_estimates <- function(data, outcome_vars, int_cols, cont
       )
 
       if (allow_missing) {
-        warning(detail, call. = FALSE)
+        if (warn_missing) {
+          warning(detail, call. = FALSE)
+        }
         return(NA_real_)
       }
 
@@ -326,7 +376,9 @@ extract_intensive_point_estimates <- function(data, outcome_vars, int_cols, cont
       )
 
       if (allow_missing) {
-        warning(detail, call. = FALSE)
+        if (warn_missing) {
+          warning(detail, call. = FALSE)
+        }
         return(NA_real_)
       }
 
@@ -353,14 +405,40 @@ build_intensive_design <- function(data) {
   )
 }
 
-run_ads_balance_analysis <- function(data, outcome_vars) {
+run_ads_balance_analysis <- function(data, outcome_vars, allow_missing = FALSE) {
   map_dfr(names(batch_specs), function(batch_name) {
     batch_df <- prepare_batch_data(data, batch_specs[[batch_name]])
     control_means <- control_means_for_outcomes(batch_df, outcome_vars)
 
     map_dfr(outcome_vars, function(outcome_var) {
       fmla <- as.formula(paste0(outcome_var, " ~ ads_treatment | strat_block1"))
-      fit <- feols(fmla, data = batch_df, vcov = "HC1")
+      fit <- tryCatch(
+        feols(fmla, data = batch_df, vcov = "HC1"),
+        error = function(e) e
+      )
+
+      if (inherits(fit, "error")) {
+        detail <- paste0(
+          "feols failed for ", outcome_var,
+          " (", batch_name, " original): ",
+          conditionMessage(fit)
+        )
+
+        if (!allow_missing) {
+          stop(detail, call. = FALSE)
+        }
+
+        warning(detail, call. = FALSE)
+        return(tibble(
+          batch = batch_name,
+          outcome_var = outcome_var,
+          coef = NA_real_,
+          se = NA_real_,
+          pvalue = NA_real_,
+          control_mean = unname(control_means[[outcome_var]]),
+          n = nrow(batch_df)
+        ))
+      }
 
       tibble(
         batch = batch_name,
@@ -375,7 +453,13 @@ run_ads_balance_analysis <- function(data, outcome_vars) {
   })
 }
 
-run_extensive_balance_analysis <- function(data, outcome_vars, initial_path = repo_initial_path(), n_permutations = 1000) {
+run_extensive_balance_analysis <- function(
+  data,
+  outcome_vars,
+  initial_path = repo_initial_path(),
+  n_permutations = 1000,
+  allow_missing_original = FALSE
+) {
   map_dfr(names(batch_specs), function(batch_name) {
     batch_df <- prepare_batch_data(data, batch_specs[[batch_name]])
     control_means <- control_means_for_outcomes(batch_df, outcome_vars)
@@ -383,7 +467,9 @@ run_extensive_balance_analysis <- function(data, outcome_vars, initial_path = re
     point_estimates <- extract_extensive_point_estimates(
       data = batch_df,
       outcome_vars = outcome_vars,
-      context_label = paste(batch_name, "original")
+      context_label = paste(batch_name, "original"),
+      allow_missing = allow_missing_original,
+      warn_missing = allow_missing_original
     )
 
     permutation_estimates <- map_dfr(seq_len(n_permutations), function(i) {
@@ -405,7 +491,8 @@ run_extensive_balance_analysis <- function(data, outcome_vars, initial_path = re
         data = permuted_df,
         outcome_vars = outcome_vars,
         context_label = paste(batch_name, "permutation", i),
-        allow_missing = TRUE
+        allow_missing = TRUE,
+        warn_missing = FALSE
       )
     })
 
@@ -422,7 +509,13 @@ run_extensive_balance_analysis <- function(data, outcome_vars, initial_path = re
   })
 }
 
-run_intensive_balance_analysis <- function(data, outcome_vars, initial_path = repo_initial_path(), n_permutations = 1000) {
+run_intensive_balance_analysis <- function(
+  data,
+  outcome_vars,
+  initial_path = repo_initial_path(),
+  n_permutations = 1000,
+  allow_missing_original = FALSE
+) {
   map_dfr(names(batch_specs), function(batch_name) {
     batch_df <- prepare_batch_data(data, batch_specs[[batch_name]])
     control_means <- control_means_for_outcomes(batch_df, outcome_vars)
@@ -433,7 +526,9 @@ run_intensive_balance_analysis <- function(data, outcome_vars, initial_path = re
       data = original_design$data,
       outcome_vars = outcome_vars,
       int_cols = original_design$int_cols,
-      context_label = paste(batch_name, "original")
+      context_label = paste(batch_name, "original"),
+      allow_missing = allow_missing_original,
+      warn_missing = allow_missing_original
     )
 
     permutation_estimates <- map_dfr(seq_len(n_permutations), function(i) {
@@ -461,7 +556,8 @@ run_intensive_balance_analysis <- function(data, outcome_vars, initial_path = re
         outcome_vars = outcome_vars,
         int_cols = permuted_design$int_cols,
         context_label = paste(batch_name, "permutation", i),
-        allow_missing = TRUE
+        allow_missing = TRUE,
+        warn_missing = FALSE
       )
     })
 

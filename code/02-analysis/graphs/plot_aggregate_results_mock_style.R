@@ -30,6 +30,11 @@ resolve_script_dir <- function() {
 
 setwd(resolve_script_dir())
 
+repo_lib <- normalizePath(file.path(getwd(), "../../../.r-lib"), winslash = "/", mustWork = FALSE)
+if (dir.exists(repo_lib)) {
+  .libPaths(c(repo_lib, .libPaths()))
+}
+
 library(tidyverse)
 library(readxl)
 library(patchwork)
@@ -78,6 +83,26 @@ figure_specs <- list(
     sample_key = "ads_intensive_aggregate",
     input_type = "estimates",
     input_dir = file.path(results_root, "ads_intensive_aggregate", "estimates")
+  ),
+  extensive_aggregate_batches_chen_roth = list(
+    sample_key = "extensive_chen_roth",
+    input_type = "estimates",
+    input_dir = file.path(results_root, "extensive_aggregate_batches_chen_roth", "estimates")
+  ),
+  extensive_aggregate_batches_strong_chen_roth = list(
+    sample_key = "extensive_strong_chen_roth",
+    input_type = "estimates",
+    input_dir = file.path(results_root, "extensive_aggregate_batches_strong_chen_roth", "estimates")
+  ),
+  intensive_aggregate_batches_chen_roth = list(
+    sample_key = "intensive_chen_roth",
+    input_type = "estimates",
+    input_dir = file.path(results_root, "intensive_aggregate_batches_chen_roth", "estimates")
+  ),
+  ads_intensive_aggregate_chen_roth = list(
+    sample_key = "ads_intensive_aggregate_chen_roth",
+    input_type = "estimates",
+    input_dir = file.path(results_root, "ads_intensive_aggregate_chen_roth", "estimates")
   ),
   extensive_baseline = list(
     sample_key = "extensive_baseline",
@@ -213,8 +238,12 @@ batch_title <- function(batch_code) {
   c(b1 = "Batch 1 only", b2 = "Batch 2 only", both = "Both batches")[[batch_code]]
 }
 
+canonical_sample_key <- function(sample_key) {
+  sub("_chen_roth$", "", sample_key)
+}
+
 is_aggregate_family <- function(sample_key) {
-  sample_key %in% c(
+  canonical_sample_key(sample_key) %in% c(
     "extensive",
     "extensive_strong",
     "intensive",
@@ -225,7 +254,7 @@ is_aggregate_family <- function(sample_key) {
 }
 
 is_baseline_family <- function(sample_key) {
-  sample_key %in% c(
+  canonical_sample_key(sample_key) %in% c(
     "extensive_baseline",
     "extensive_baseline_strong",
     "intensive_baseline",
@@ -253,6 +282,8 @@ sample_subtitle <- function(sample_key, batch_code) {
 }
 
 sample_title <- function(sample_key, include_followers_panel = FALSE) {
+  sample_key <- canonical_sample_key(sample_key)
+
   if (sample_key == "extensive_strong") {
     return("Average effect of one strongly-followed SMI being assigned to treatment on online follower behaviors")
   }
@@ -297,29 +328,31 @@ sample_title <- function(sample_key, include_followers_panel = FALSE) {
 }
 
 figure_note <- function(sample_key, batch_code) {
-  sample_note <- if (sample_key %in% c("followers_ads", "ads_intensive_aggregate", "ads_intensive_baseline")) {
+  base_sample_key <- canonical_sample_key(sample_key)
+
+  sample_note <- if (base_sample_key %in% c("followers_ads", "ads_intensive_aggregate", "ads_intensive_baseline")) {
     "The treatment is assignment to receive paid-for ads."
-  } else if (sample_key == "intensive_baseline_strong") {
+  } else if (base_sample_key == "intensive_baseline_strong") {
     "The sample is restricted to followers who strongly followed at least one study SMI, and the coefficient is the sample-weighted marginal effect of one additional treated SMI."
-  } else if (sample_key == "intensive_baseline") {
+  } else if (base_sample_key == "intensive_baseline") {
     "The coefficient is the sample-weighted marginal effect of one additional treated initially-followed SMI."
-  } else if (sample_key == "extensive_baseline_strong") {
+  } else if (base_sample_key == "extensive_baseline_strong") {
     "The sample is restricted to followers who strongly followed at least one study SMI."
-  } else if (sample_key == "extensive_baseline") {
+  } else if (base_sample_key == "extensive_baseline") {
     "The sample consists of followers who initially followed exactly one study SMI."
-  } else if (sample_key == "followers_intensive") {
+  } else if (base_sample_key == "followers_intensive") {
     "The coefficient is the sample-weighted marginal effect of one additional treated initially-followed SMI."
-  } else if (sample_key == "followers_extensive_strong") {
+  } else if (base_sample_key == "followers_extensive_strong") {
     "The sample is restricted to followers who strongly followed at least one study SMI and initially followed exactly one study SMI."
-  } else if (sample_key == "followers_extensive") {
+  } else if (base_sample_key == "followers_extensive") {
     "The sample consists of followers who initially followed exactly one study SMI."
-  } else if (sample_key == "intensive_strong") {
+  } else if (base_sample_key == "intensive_strong") {
     "The sample is restricted to followers who strongly followed at least one study SMI, and the coefficient is the sample-weighted marginal effect of one additional treated SMI."
-  } else if (sample_key == "intensive") {
+  } else if (base_sample_key == "intensive") {
     "The coefficient is the sample-weighted marginal effect of one additional treated initially-followed SMI."
-  } else if (sample_key == "extensive_strong") {
+  } else if (base_sample_key == "extensive_strong") {
     "The sample is restricted to followers who strongly followed at least one study SMI."
-  } else if (sample_key == "followers_aggregate") {
+  } else if (base_sample_key == "followers_aggregate") {
     "The sample consists of followers who initially followed exactly one study SMI."
   } else {
     "The sample consists of followers who initially followed exactly one study SMI."
@@ -327,7 +360,7 @@ figure_note <- function(sample_key, batch_code) {
 
   batch_note <- paste0("The figure uses the ", tolower(batch_title(batch_code)), " sample.")
 
-  se_note <- if (sample_key %in% c("followers_ads", "ads_intensive_aggregate", "ads_intensive_baseline")) {
+  se_note <- if (base_sample_key %in% c("followers_ads", "ads_intensive_aggregate", "ads_intensive_baseline")) {
     "Whiskers show 95% confidence intervals based on heteroskedasticity-robust standard errors."
   } else {
     "Whiskers show 95% confidence intervals based on permutation standard deviations."
@@ -524,6 +557,8 @@ followers_panel_source <- function(sample_key, batch_code) {
     return(NULL)
   }
 
+  sample_key <- canonical_sample_key(sample_key)
+
   switch(
     sample_key,
     extensive = "followers_extensive",
@@ -580,7 +615,7 @@ mock_output_name <- function(source_path) {
 }
 
 panel_definitions_for_sample <- function(sample_key, include_followers_panel = FALSE) {
-  if (sample_key %in% c(
+  if (canonical_sample_key(sample_key) %in% c(
     "followers_extensive",
     "followers_extensive_strong",
     "followers_intensive",
@@ -641,6 +676,7 @@ prepare_plot_data <- function(estimate_info, sample_key, batch_code) {
 }
 
 panel_axis_spec <- function(panel_df, sample_key) {
+  sample_key <- canonical_sample_key(sample_key)
   panel_name <- panel_df$panel[[1]]
   default_spec <- standard_panel_axis_defaults[[panel_name]]
   max_abs <- max(abs(c(panel_df$ci_low, panel_df$ci_high, 0)), na.rm = TRUE)

@@ -58,6 +58,7 @@ dir.create(tables_data_dir, recursive = TRUE, showWarnings = FALSE)
 
 analysis_df <- prepare_intensive_attrition_sample(
   apply_current_restrictions = TRUE,
+  strong_only = FALSE,
   initial_path = initial_path
 )
 
@@ -92,6 +93,52 @@ write_attrition_table(
   ),
   spec_rows = list(
     list(label = "Current intensive sample restrictions", value = "Yes"),
+    list(label = "Total-followed, country, and batch FE", value = "Yes"),
+    list(label = "Interaction controls", value = "Yes"),
+    list(label = "Permutation-based SE", value = "Yes")
+  ),
+  batch_order = attrition_table_batch_order,
+  outcome_order_by_batch = attrition_table_outcomes_by_batch
+)
+
+strong_analysis_df <- prepare_intensive_attrition_sample(
+  apply_current_restrictions = TRUE,
+  strong_only = TRUE,
+  initial_path = initial_path
+)
+
+strong_results_df <- run_intensive_balance_analysis(
+  data = strong_analysis_df,
+  outcome_vars = names(attrition_outcome_labels),
+  initial_path = initial_path,
+  n_permutations = 1000
+)
+
+strong_display_df <- strong_results_df |>
+  filter(batch %in% attrition_table_batch_order) |>
+  filter(!(batch == "b1" & outcome_var == "dummy_attrition"))
+
+write_xlsx(
+  strong_display_df,
+  file.path(tables_data_dir, "attrition_intensive_strong.xlsx")
+)
+
+write_attrition_table(
+  results_df = strong_display_df,
+  outcome_labels = attrition_outcome_labels,
+  output_path = file.path(tables_dir, "attrition_intensive_strong.tex"),
+  caption = "Attrition balance: intensive specification, strong-follower sample",
+  label = "tab:attrition_intensive_strong",
+  treatment_label = "Additional treated SMI",
+  notes = paste(
+    "Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on endline attrition outcomes for the current intensive-analysis strong-follower sample.",
+    "The sample applies the same strong-follower, baseline-posting, percentile, and influencer-count restrictions used in the main strong intensive regressions.",
+    "Batch 1 and Batch 2 are shown separately; the not-yet-scraped outcome is only relevant for Batch 2 because Batch 1 scraping is complete.",
+    "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
+  ),
+  spec_rows = list(
+    list(label = "Current intensive sample restrictions", value = "Yes"),
+    list(label = "Strong-follower sample", value = "Yes"),
     list(label = "Total-followed, country, and batch FE", value = "Yes"),
     list(label = "Interaction controls", value = "Yes"),
     list(label = "Permutation-based SE", value = "Yes")

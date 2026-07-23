@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+    \centering
+    \caption{Balance of current sample restrictions: ads specification, strong-follower sample}
+    \label{tab:sample_restrictions_ads_strong}
+    \scriptsize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{lccccccccc}
+    \toprule
+     & \multicolumn{3}{c}{Batch 1} & \multicolumn{3}{c}{Batch 2} & \multicolumn{3}{c}{Both batches} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+     & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts \\
+    \midrule
+    Ads treatment & 0.002 & 0.002 &  & -0.007 & 0.001 &  & -0.001 & 0.002 &  \\
+     & (0.004) & (0.003) &  & (0.007) & (0.006) &  & (0.004) & (0.003) &  \\
+    Pure control mean & 0.814 & 0.949 & 1.000 & 0.806 & 0.935 & 1.000 & 0.812 & 0.946 & 1.000 \\
+    Observations & 23546 & 23546 & 23546 & 8618 & 8618 & 8618 & 32164 & 32164 & 32164 \\
+    Influencer-count restriction (< 9) & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Strong-follower sample & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Stratification block FE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Permutation-based SE & No & No & No & No & No & No & No & No & No \\
+    \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+    \floatfoot{\textit{Notes:} Columns report the effect of ads treatment on indicators for satisfying the current ads-analysis sample restrictions in the strong-follower sample. The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions. The ads sample keeps the same influencer-count and strong-follower restrictions as the corresponding regressions, but these restriction outcomes are not imposed before estimation. Standard errors are heteroskedasticity-robust.}
+\end{table}

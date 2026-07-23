@@ -31,6 +31,11 @@ resolve_script_dir <- function() {
 
 setwd(resolve_script_dir())
 
+repo_lib <- normalizePath(file.path(getwd(), "../../../.r-lib"), winslash = "/", mustWork = FALSE)
+if (dir.exists(repo_lib)) {
+  .libPaths(c(repo_lib, .libPaths()))
+}
+
 library(purrr)
 source("supplemental_outcome_helpers.R")
 
@@ -222,7 +227,15 @@ batch_specs <- list(
   both = NULL
 )
 
+identity_transform <- function(df) {
+  df
+}
+
 standard_outcome_cols <- stats::setNames(standard_outcome_roots, standard_outcome_roots)
+standard_outcome_cr_cols <- stats::setNames(
+  paste0("cr_", standard_outcome_roots),
+  standard_outcome_roots
+)
 standard_baseline_outcome_cols <- c(
   total_reactions = "total_reactions_base",
   total_comments = "total_comments_base",
@@ -250,6 +263,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   extensive_strong = list(
@@ -257,6 +271,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   intensive = list(
@@ -264,6 +279,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   intensive_strong = list(
@@ -271,6 +287,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   ads_intensive_aggregate = list(
@@ -278,6 +295,39 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
+    control_filter = function(df) df$ads_treatment == 0
+  ),
+  extensive_chen_roth = list(
+    loader = function() load_extensive_aggregate(),
+    batches = batch_specs,
+    outcome_cols = standard_outcome_cr_cols,
+    label_map = standard_outcome_control_label_map,
+    transform = function(df) add_chen_roth_columns(df, standard_outcome_roots),
+    control_filter = function(df) df$total_treated == 0
+  ),
+  extensive_strong_chen_roth = list(
+    loader = function() load_extensive_aggregate() |> filter(c_t_strong_total > 0),
+    batches = batch_specs,
+    outcome_cols = standard_outcome_cr_cols,
+    label_map = standard_outcome_control_label_map,
+    transform = function(df) add_chen_roth_columns(df, standard_outcome_roots),
+    control_filter = function(df) df$total_treated == 0
+  ),
+  intensive_chen_roth = list(
+    loader = function() load_intensive_aggregate(),
+    batches = batch_specs,
+    outcome_cols = standard_outcome_cr_cols,
+    label_map = standard_outcome_control_label_map,
+    transform = function(df) add_chen_roth_columns(df, standard_outcome_roots),
+    control_filter = function(df) df$total_treated == 0
+  ),
+  ads_intensive_aggregate_chen_roth = list(
+    loader = function() load_ads_aggregate_cached(),
+    batches = batch_specs,
+    outcome_cols = standard_outcome_cr_cols,
+    label_map = standard_outcome_control_label_map,
+    transform = function(df) add_chen_roth_columns(df, standard_outcome_roots),
     control_filter = function(df) df$ads_treatment == 0
   ),
   extensive_baseline = list(
@@ -290,6 +340,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_baseline_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   extensive_baseline_strong = list(
@@ -303,6 +354,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_baseline_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   intensive_baseline = list(
@@ -315,6 +367,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_baseline_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   intensive_baseline_strong = list(
@@ -328,6 +381,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_baseline_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   ads_intensive_baseline = list(
@@ -340,6 +394,7 @@ sample_variants <- list(
     batches = batch_specs,
     outcome_cols = standard_baseline_outcome_cols,
     label_map = standard_outcome_control_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$ads_treatment == 0
   ),
   followers_extensive = list(
@@ -351,6 +406,7 @@ sample_variants <- list(
     batches = list(b1 = "b1"),
     outcome_cols = followers_outcome_cols,
     label_map = followers_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   followers_extensive_strong = list(
@@ -363,6 +419,7 @@ sample_variants <- list(
     batches = list(b1 = "b1"),
     outcome_cols = followers_outcome_cols,
     label_map = followers_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   followers_intensive = list(
@@ -375,6 +432,7 @@ sample_variants <- list(
     batches = list(b1 = "b1"),
     outcome_cols = followers_outcome_cols,
     label_map = followers_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   followers_aggregate = list(
@@ -387,6 +445,7 @@ sample_variants <- list(
     batches = list(b1 = "b1"),
     outcome_cols = followers_outcome_cols,
     label_map = followers_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$total_treated == 0
   ),
   followers_ads = list(
@@ -399,12 +458,14 @@ sample_variants <- list(
     batches = list(b1 = "b1"),
     outcome_cols = followers_outcome_cols,
     label_map = followers_label_map,
+    transform = identity_transform,
     control_filter = function(df) df$ads_treatment == 0
   )
 )
 
-summarise_controls <- function(data, sample_name, batch_name, batch_filter, outcome_cols, label_map, control_filter) {
-  analysis_df <- prepare_batch_data(data, batch_filter)
+summarise_controls <- function(data, sample_name, batch_name, batch_filter, outcome_cols, label_map, transform, control_filter) {
+  analysis_df <- prepare_batch_data(data, batch_filter) |>
+    transform()
   analysis_df <- analysis_df[control_filter(analysis_df), , drop = FALSE]
 
   if (nrow(analysis_df) == 0) {
@@ -474,6 +535,7 @@ control_stats <- imap_dfr(sample_variants, function(spec, sample_name) {
       batch_filter = batch_filter,
       outcome_cols = spec$outcome_cols,
       label_map = spec$label_map,
+      transform = spec$transform,
       control_filter = spec$control_filter
     )
   })

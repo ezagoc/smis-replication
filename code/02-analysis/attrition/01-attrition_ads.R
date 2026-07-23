@@ -58,6 +58,7 @@ dir.create(tables_data_dir, recursive = TRUE, showWarnings = FALSE)
 
 analysis_df <- prepare_ads_attrition_sample(
   apply_current_restrictions = TRUE,
+  strong_only = FALSE,
   initial_path = initial_path
 )
 
@@ -90,6 +91,49 @@ write_attrition_table(
   ),
   spec_rows = list(
     list(label = "Current ads sample restrictions", value = "Yes"),
+    list(label = "Stratification block FE", value = "Yes"),
+    list(label = "Permutation-based SE", value = "No")
+  ),
+  batch_order = attrition_table_batch_order,
+  outcome_order_by_batch = attrition_table_outcomes_by_batch
+)
+
+strong_analysis_df <- prepare_ads_attrition_sample(
+  apply_current_restrictions = TRUE,
+  strong_only = TRUE,
+  initial_path = initial_path
+)
+
+strong_results_df <- run_ads_balance_analysis(
+  data = strong_analysis_df,
+  outcome_vars = names(attrition_outcome_labels)
+)
+
+strong_display_df <- strong_results_df |>
+  filter(batch %in% attrition_table_batch_order) |>
+  filter(!(batch == "b1" & outcome_var == "dummy_attrition"))
+
+write_xlsx(
+  strong_display_df,
+  file.path(tables_data_dir, "attrition_ads_strong.xlsx")
+)
+
+write_attrition_table(
+  results_df = strong_display_df,
+  outcome_labels = attrition_outcome_labels,
+  output_path = file.path(tables_dir, "attrition_ads_strong.tex"),
+  caption = "Attrition balance: ads specification, strong-follower sample",
+  label = "tab:attrition_ads_strong",
+  treatment_label = "Ads treatment",
+  notes = paste(
+    "Columns report the effect of ads treatment on endline attrition outcomes for the current ads-analysis strong-follower sample.",
+    "The sample applies the same strong-follower, baseline-posting, percentile, and influencer-count restrictions used in the corresponding strong follower regressions.",
+    "Batch 1 and Batch 2 are shown separately; the not-yet-scraped outcome is only relevant for Batch 2 because Batch 1 scraping is complete.",
+    "Standard errors are heteroskedasticity-robust."
+  ),
+  spec_rows = list(
+    list(label = "Current ads sample restrictions", value = "Yes"),
+    list(label = "Strong-follower sample", value = "Yes"),
     list(label = "Stratification block FE", value = "Yes"),
     list(label = "Permutation-based SE", value = "No")
   ),

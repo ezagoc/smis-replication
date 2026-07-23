@@ -38,9 +38,29 @@ First-stage wrappers:
 7. `analysis/first_stage_intensive_all_transforms_tables.R`
 8. `analysis/first_stage_intensive_all_transforms_strong_tables.R`
 
+Combined attrition / restriction-balance / first-stage helper:
+
+1. `analysis/run_attrition_balance_first_stage_tables.R`
+
+This helper reruns the attrition and sample-restriction balance tables, including the strong-follower versions, then rebuilds all four first-stage estimate/table families. It is Rscript-friendly and sources the shared first-stage runners directly so it does not depend on the smaller RStudio wrapper scripts.
+
 Saved-results rebuild:
 
 1. `graphs/plot_saved_results_only.R`
+
+Aggregate appendix results:
+
+1. `pre-process/aggregate_batches.R`
+2. `pre-process/aggregate_batches_intensive.R`
+3. `analysis/run_all_aggregate_batches.R`
+4. `analysis/export_aggregate_control_stats.R`
+5. `graphs/plot_aggregate_results_mock_style.R`
+
+Chen-Roth aggregate appendix refresh:
+
+1. `analysis/run_aggregate_chen_roth_appendix_refresh.R`
+
+The Chen-Roth helper reruns only the aggregate appendix robustness results. It covers the extensive, extensive strong-follower, intensive, and ads intensive aggregate specifications. It does not rerun stage-by-stage, baseline, balance, or attrition analyses.
 
 Pre-processing helpers:
 
@@ -59,7 +79,6 @@ Legacy scripts retained in this folder:
 
 The checked path dependencies for the main results families are now present in the replication repo, including:
 
-- `data/04-analysis/attrition.parquet`
 - `data/04-analysis/KE/baseline/baseline_divided_b1b2.parquet`
 - `data/04-analysis/KE/baseline/baseline_english_divided_b1b2.parquet`
 - `data/04-analysis/joint/BlocksIntensive/original/intensive_fe.parquet`
@@ -68,9 +87,31 @@ The checked path dependencies for the main results families are now present in t
 
 So the folder now looks aligned from a path and file-presence perspective for both the modern script families and the retained legacy scripts.
 
+Attrition note: the aggregate builders and the Chen-Roth appendix refresh do not require attrition. Some older baseline scripts still read `data/04-analysis/attrition.parquet`; in the current repo snapshot only `data/others/attrition.parquet` is present, so those older scripts need either that file copied to `data/04-analysis/` or a separate path patch before they are rerun.
+
+## Chen-Roth aggregate appendix
+
+The Chen-Roth aggregate robustness uses `-min(y[y > 0])` for zero outcomes and `log(y)` for positive outcomes. The transformation is implemented in `analysis/supplemental_outcome_helpers.R` and is applied after the relevant aggregate sample/batch is loaded, so the minimum positive value is computed within the active outcome vector.
+
+Generated estimate folders:
+
+- `results/extensive_aggregate_batches_chen_roth`
+- `results/extensive_aggregate_batches_strong_chen_roth`
+- `results/intensive_aggregate_batches_chen_roth`
+- `results/ads_intensive_aggregate_chen_roth`
+
+Generated mock-style appendix figure folders:
+
+- `results/replots/mock_style_aggregates/extensive_aggregate_batches_chen_roth`
+- `results/replots/mock_style_aggregates/extensive_aggregate_batches_strong_chen_roth`
+- `results/replots/mock_style_aggregates/intensive_aggregate_batches_chen_roth`
+- `results/replots/mock_style_aggregates/ads_intensive_aggregate_chen_roth`
+
+The appendix includes the Batch 1 Chen-Roth aggregate figures in `overleaf/v1_paper/appendix_figures.tex`. The scripts also generate Batch 2 and pooled both-batch PDFs for completeness.
+
 ## Notes
 
 - The permutation scripts point to `data/04-analysis/joint/small_ties_b1b2/`.
 - The first-stage scripts read `RTs_counts_smi.parquet` and `RTs_counts_ads.parquet` from `data/others/`.
 - Existing outputs are expected under `results/` with the same subfolder structure already copied into the repo.
-- The remaining step is execution verification in R.
+- The Chen-Roth helper prints timestamped progress messages before each major script so it is clear which step is running.

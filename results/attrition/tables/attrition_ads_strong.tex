@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+    \centering
+    \caption{Attrition balance: ads specification, strong-follower sample}
+    \label{tab:attrition_ads_strong}
+    \scriptsize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{lccccc}
+    \toprule
+     & \multicolumn{2}{c}{Batch 1} & \multicolumn{3}{c}{Batch 2} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-6}
+     & Blocked/Unavailable & Any Attrition & Not Yet Scraped & Blocked/Unavailable & Any Attrition \\
+    \midrule
+    Ads treatment & -0.020*** & -0.058*** & -0.013 & 0.018** & 0.005 \\
+     & (0.002) & (0.003) & (0.010) & (0.009) & (0.012) \\
+    Pure control mean & 0.010 & 0.030 & 0.228 & 0.100 & 0.328 \\
+    Observations & 17360 & 17360 & 6113 & 6113 & 6113 \\
+    Current ads sample restrictions & Yes & Yes & Yes & Yes & Yes \\
+    Strong-follower sample & Yes & Yes & Yes & Yes & Yes \\
+    Stratification block FE & Yes & Yes & Yes & Yes & Yes \\
+    Permutation-based SE & No & No & No & No & No \\
+    \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+    \floatfoot{\textit{Notes:} Columns report the effect of ads treatment on endline attrition outcomes for the current ads-analysis strong-follower sample. The sample applies the same strong-follower, baseline-posting, percentile, and influencer-count restrictions used in the corresponding strong follower regressions. Batch 1 and Batch 2 are shown separately; the not-yet-scraped outcome is only relevant for Batch 2 because Batch 1 scraping is complete. Standard errors are heteroskedasticity-robust.}
+\end{table}

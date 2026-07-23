@@ -88,6 +88,40 @@ prepare_batch_data <- function(data, batch_filter = NULL) {
     filter(batch_id == batch_filter)
 }
 
+safe_min_pos <- function(x) {
+  min_pos <- suppressWarnings(min(x[x > 0], na.rm = TRUE))
+
+  if (!is.finite(min_pos)) {
+    return(1)
+  }
+
+  min_pos
+}
+
+chen_roth_transform <- function(x) {
+  min_pos <- safe_min_pos(x)
+
+  ifelse(
+    is.na(x),
+    NA_real_,
+    ifelse(x == 0, -min_pos, log(x))
+  )
+}
+
+add_chen_roth_columns <- function(data, vars, prefix = "cr_") {
+  transformed <- data
+
+  for (var_name in vars) {
+    if (!var_name %in% names(transformed)) {
+      next
+    }
+
+    transformed[[paste0(prefix, var_name)]] <- chen_roth_transform(transformed[[var_name]])
+  }
+
+  transformed
+}
+
 axis_bounds <- function(lower, upper, pad_fraction = 0.08, min_pad = 0.02) {
   lo <- min(lower, na.rm = TRUE)
   hi <- max(upper, na.rm = TRUE)

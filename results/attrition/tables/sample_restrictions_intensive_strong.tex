@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+    \centering
+    \caption{Balance of current sample restrictions: intensive specification, strong-follower sample}
+    \label{tab:sample_restrictions_intensive_strong}
+    \scriptsize
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{lccccccccc}
+    \toprule
+     & \multicolumn{3}{c}{Batch 1} & \multicolumn{3}{c}{Batch 2} & \multicolumn{3}{c}{Both batches} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+     & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts \\
+    \midrule
+    Additional treated SMI & -0.018 & -0.011 &  & -0.071 & -0.001 &  & -0.019 & -0.011* &  \\
+     & (0.026) & (0.009) &  & (0.082) & (0.018) &  & (0.019) & (0.007) &  \\
+    Pure control mean & 0.814 & 0.949 & 1.000 & 0.806 & 0.935 & 1.000 & 0.812 & 0.946 & 1.000 \\
+    Observations & 23546 & 23546 & 23546 & 8618 & 8618 & 8618 & 32164 & 32164 & 32164 \\
+    Influencer-count restriction (< 9) & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Strong-follower sample & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Total-followed, country, and batch FE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Interaction controls & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    Permutation-based SE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+    \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+    \floatfoot{\textit{Notes:} Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on indicators for satisfying the current intensive-analysis sample restrictions in the strong-follower sample. The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions. The intensive sample keeps the same influencer-count and strong-follower restrictions as the main regressions, but these restriction outcomes are not imposed before estimation. Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws.}
+\end{table}
