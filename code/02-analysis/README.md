@@ -37,12 +37,21 @@ First-stage wrappers:
 6. `analysis/first_stage_extensive_all_transforms_strong_tables.R`
 7. `analysis/first_stage_intensive_all_transforms_tables.R`
 8. `analysis/first_stage_intensive_all_transforms_strong_tables.R`
+9. `analysis/first_stage_batch1_panel_tables.R`
+
+`first_stage_batch1_panel_tables.R` builds the combined Batch 1 first-stage tables with Panel A for the full sample and Panel B for the strong-follower sample. It writes extensive, intensive, and ads-specification panel tables to `results/first_stage_batch1_panel_tables/tables/`, and includes control-group means, R2, and observations.
 
 Combined attrition / restriction-balance / first-stage helper:
 
 1. `analysis/run_attrition_balance_first_stage_tables.R`
 
-This helper reruns the attrition and sample-restriction balance tables, including the strong-follower versions, then rebuilds all four first-stage estimate/table families. It is Rscript-friendly and sources the shared first-stage runners directly so it does not depend on the smaller RStudio wrapper scripts.
+This helper reruns the attrition and sample-restriction balance tables, including the strong-follower versions, then rebuilds all four first-stage estimate/table families and the combined Batch 1 full/strong panel tables. It is Rscript-friendly and sources the shared first-stage runners directly so it does not depend on the smaller RStudio wrapper scripts.
+
+Sample-restriction balance only:
+
+1. `attrition/run_sample_restriction_balance_tables.R`
+
+This helper reruns only `attrition/04-sample_restriction_balance.R`, which rebuilds the current sample-restriction balance tables and their strong-follower versions.
 
 Saved-results rebuild:
 

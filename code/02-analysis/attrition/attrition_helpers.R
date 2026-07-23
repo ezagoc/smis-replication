@@ -36,7 +36,7 @@ attrition_outcome_labels <- c(
 sample_restriction_labels <- c(
   below_p90 = "Within current percentile sample",
   positive_baseline_posts = "Users with >0 baseline posts",
-  current_percentile_or_positive_baseline = "Current percentile sample OR >0 baseline posts"
+  above_p95_or_zero_baseline_posts = "Above 95th percentile OR <=0 baseline posts"
 )
 
 attrition_table_batch_order <- c("b1", "b2")
@@ -94,12 +94,19 @@ attach_attrition_outcomes <- function(data, initial_path = repo_initial_path()) 
 }
 
 add_sample_restriction_outcomes <- function(data) {
+  if (!"below_p95" %in% names(data)) {
+    stop(
+      "Could not construct the above-95th-percentile restriction: expected below_p95.",
+      call. = FALSE
+    )
+  }
+
   data |>
     mutate(
       below_p90 = ifelse(is.na(below_p90), NA_real_, as.numeric(below_p90)),
       positive_baseline_posts = as.numeric(n_posts_base > 0),
-      current_percentile_or_positive_baseline = as.numeric(
-        (!is.na(below_p90) & below_p90 == 1) | n_posts_base > 0
+      above_p95_or_zero_baseline_posts = as.numeric(
+        below_p95 != 1 | n_posts_base <= 0
       )
     )
 }

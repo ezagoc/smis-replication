@@ -89,7 +89,7 @@ write_restriction_table(
   treatment_label = "Treated SMI",
   notes = paste(
     "Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The one-influencer extensive sample definition is retained, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
@@ -120,7 +120,7 @@ write_restriction_table(
   treatment_label = "Treated SMI",
   notes = paste(
     "Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions in the strong-follower sample.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The one-influencer and strong-follower sample definitions are retained, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
@@ -152,7 +152,7 @@ write_restriction_table(
   treatment_label = "Additional treated SMI",
   notes = paste(
     "Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on indicators for satisfying the current intensive-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The intensive sample keeps the same influencer-count restriction as the main regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
@@ -184,7 +184,7 @@ write_restriction_table(
   treatment_label = "Additional treated SMI",
   notes = paste(
     "Columns report the sample-weighted marginal effect of one additional treated initially-followed SMI on indicators for satisfying the current intensive-analysis sample restrictions in the strong-follower sample.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The intensive sample keeps the same influencer-count and strong-follower restrictions as the main regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws."
   ),
@@ -215,7 +215,7 @@ write_restriction_table(
   treatment_label = "Ads treatment",
   notes = paste(
     "Columns report the effect of ads treatment on indicators for satisfying the current ads-analysis sample restrictions.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The ads sample keeps the same influencer-count restriction as the main regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are heteroskedasticity-robust."
   ),
@@ -244,7 +244,7 @@ write_restriction_table(
   treatment_label = "Ads treatment",
   notes = paste(
     "Columns report the effect of ads treatment on indicators for satisfying the current ads-analysis sample restrictions in the strong-follower sample.",
-    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions.",
+    "The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts.",
     "The ads sample keeps the same influencer-count and strong-follower restrictions as the corresponding regressions, but these restriction outcomes are not imposed before estimation.",
     "Standard errors are heteroskedasticity-robust."
   ),

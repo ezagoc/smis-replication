@@ -8,11 +8,11 @@
     \toprule
      & \multicolumn{3}{c}{Batch 1} & \multicolumn{3}{c}{Batch 2} & \multicolumn{3}{c}{Both batches} \\
     \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
-     & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Current percentile sample OR >0 baseline posts \\
+     & Within current percentile sample & Users with >0 baseline posts & Above 95th percentile OR <=0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Above 95th percentile OR <=0 baseline posts & Within current percentile sample & Users with >0 baseline posts & Above 95th percentile OR <=0 baseline posts \\
     \midrule
-    Treated SMI & 0.005 & -0.052 &  & 0.050*** & -0.103 &  & 0.019** & -0.065 &  \\
-     & (0.012) & (0.060) &  & (0.019) & (0.095) &  & (0.009) & (0.053) &  \\
-    Pure control mean & 0.912 & 0.779 & 1.000 & 0.902 & 0.774 & 1.000 & 0.909 & 0.778 & 1.000 \\
+    Treated SMI & 0.005 & -0.052 & 0.051 & 0.050*** & -0.103 & 0.078 & 0.019** & -0.065 & 0.056 \\
+     & (0.012) & (0.060) & (0.060) & (0.019) & (0.095) & (0.095) & (0.009) & (0.053) & (0.052) \\
+    Pure control mean & 0.912 & 0.779 & 0.264 & 0.902 & 0.774 & 0.272 & 0.909 & 0.778 & 0.266 \\
     Observations & 77266 & 77266 & 77266 & 48514 & 48514 & 48514 & 125780 & 125780 & 125780 \\
     One-influencer sample & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
     Country and batch FE & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
@@ -20,5 +20,5 @@
     \bottomrule
     \end{tabular}
     \end{adjustbox}
-    \floatfoot{\textit{Notes:} Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions. The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome is the union of those two restrictions. The one-influencer extensive sample definition is retained, but these restriction outcomes are not imposed before estimation. Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws.}
+    \floatfoot{\textit{Notes:} Columns report the effect of treatment assignment on indicators for satisfying the current extensive-analysis sample restrictions. The first outcome is the indicator for remaining inside the current percentile-screen sample, the second outcome indicates whether a user made more than zero baseline posts, and the third outcome indicates whether the user is either above the 95th percentile of baseline posts or has zero baseline posts. The one-influencer extensive sample definition is retained, but these restriction outcomes are not imposed before estimation. Standard errors are permutation-based standard deviations computed from 1,000 reassigned treatment draws.}
 \end{table}

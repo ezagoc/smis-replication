@@ -49,6 +49,7 @@ attrition_dir <- normalizePath(file.path(analysis_dir, "../attrition"), winslash
 run_attrition_tables <- TRUE
 run_first_stage_estimates <- TRUE
 run_first_stage_tables <- TRUE
+run_first_stage_panel_tables <- TRUE
 
 timestamp <- function() format(Sys.time(), "%Y-%m-%d %H:%M:%S")
 
@@ -158,6 +159,13 @@ if (run_first_stage_tables) {
     runner = "first_stage_all_transforms_tables_runner.R",
     label_suffix = "tables"
   ))
+}
+
+if (run_first_stage_panel_tables) {
+  run_isolated_source(
+    file.path(analysis_dir, "first_stage_batch1_panel_tables.R"),
+    label = "Batch 1 first-stage full/strong panel tables"
+  )
 }
 
 message("")
