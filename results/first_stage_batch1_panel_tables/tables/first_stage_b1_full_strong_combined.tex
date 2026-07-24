@@ -1,0 +1,63 @@
+\begin{table}[!p]
+\centering
+\caption{First-stage effects on ad retweets and SMI retweets, Batch 1}
+\label{tab:first_stage_b1_full_strong_combined}
+\begingroup
+\tiny
+\renewcommand{\arraystretch}{0.86}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{IHS (arcsinh)} & \multicolumn{2}{c}{log(y+1)} & \multicolumn{2}{c}{Dummy (y>0)} & \multicolumn{2}{c}{Chen-Roth} \\
+ & Ads & SMI & Ads & SMI & Ads & SMI & Ads & SMI \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel A: Extensive-margin SMI treatment}} \\
+\multicolumn{9}{l}{\textit{Full sample}} \\
+Treated SMI & 0.000 & 0.002*** & 0.000 & 0.002*** & 0.000 & 0.001*** & 0.000 & 0.002*** \\
+ & (0.000) & (0.001) & (0.000) & (0.001) & (0.000) & (0.000) & (0.000) & (0.001) \\
+Control-group mean & 0.0000 & 0.0002 & 0.0000 & 0.0001 & 0.0000 & 0.0001 & -1.0000 & -0.9998 \\
+R2 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.001 & 0.000 & 0.000 \\
+Observations & 51542 & 51542 & 51542 & 51542 & 51542 & 51542 & 51542 & 51542 \\
+\cmidrule(lr){1-9}
+\multicolumn{9}{l}{\textit{Strong follower sample}} \\
+Treated SMI & 0.001 & 0.007** & 0.001 & 0.005** & 0.001 & 0.004** & 0.001 & 0.007** \\
+ & (0.001) & (0.003) & (0.001) & (0.002) & (0.001) & (0.002) & (0.001) & (0.003) \\
+Control-group mean & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & -1.0000 & -1.0000 \\
+R2 & 0.000 & 0.002 & 0.000 & 0.002 & 0.000 & 0.002 & 0.000 & 0.002 \\
+Observations & 7423 & 7423 & 7423 & 7423 & 7423 & 7423 & 7423 & 7423 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel B: Intensive-margin SMI treatment}} \\
+\multicolumn{9}{l}{\textit{Full sample}} \\
+Additional treated SMI & -0.001** & 0.001 & -0.001** & 0.001 & -0.001*** & 0.001 & -0.001** & 0.002 \\
+ & (0.000) & (0.001) & (0.000) & (0.001) & (0.000) & (0.001) & (0.000) & (0.001) \\
+Control-group mean & 0.0000 & 0.0003 & 0.0000 & 0.0003 & 0.0000 & 0.0003 & -1.0000 & -0.9996 \\
+R2 & 0.000 & 0.001 & 0.000 & 0.001 & 0.000 & 0.001 & 0.000 & 0.001 \\
+Observations & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 \\
+\cmidrule(lr){1-9}
+\multicolumn{9}{l}{\textit{Strong follower sample}} \\
+Additional treated SMI & -0.004* & 0.005 & -0.003* & 0.004 & -0.005** & 0.003 & -0.005* & 0.005 \\
+ & (0.002) & (0.005) & (0.002) & (0.004) & (0.002) & (0.005) & (0.002) & (0.006) \\
+Control-group mean & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & -1.0000 & -1.0000 \\
+R2 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 \\
+Observations & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Panel C: Ads treatment}} \\
+\multicolumn{9}{l}{\textit{Full sample}} \\
+Ads treatment & 0.002*** & -0.000 & 0.002*** & -0.000 & 0.003*** & -0.000 & 0.003*** & -0.000 \\
+ & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) \\
+Control-group mean & 0.0001 & 0.0017 & 0.0001 & 0.0013 & 0.0001 & 0.0014 & -0.9999 & -0.9981 \\
+R2 & 0.320 & 0.333 & 0.319 & 0.333 & 0.314 & 0.327 & 0.320 & 0.332 \\
+Observations & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 \\
+\cmidrule(lr){1-9}
+\multicolumn{9}{l}{\textit{Strong follower sample}} \\
+Ads treatment & 0.004*** & 0.001 & 0.003*** & 0.001 & 0.004*** & 0.001 & 0.004*** & 0.002 \\
+ & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) \\
+Control-group mean & 0.0002 & 0.0033 & 0.0002 & 0.0026 & 0.0002 & 0.0024 & -0.9998 & -0.9962 \\
+R2 & 0.377 & 0.361 & 0.378 & 0.360 & 0.385 & 0.357 & 0.377 & 0.362 \\
+Observations & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\floatfoot{\textit{Notes:} Columns report retweets of paid-for ads and retweets of SMI accounts during the Batch 1 treatment period under four transformations: the inverse hyperbolic sine, log(y+1), an indicator for any retweet, and the Chen-Roth transformation, which uses log(y) for positive outcomes and assigns zero outcomes the negative of the minimum positive value in the estimation sample. Panel A uses the extensive-margin SMI specification: Batch 1 users in the current percentile-screen sample with more than zero baseline posts and exactly one initially-followed SMI; the coefficient is the effect of that initially-followed SMI being assigned to treatment. Panel B uses the intensive-margin SMI specification: Batch 1 users in the current percentile-screen sample with more than zero baseline posts and fewer than nine initially-followed SMIs; observations are weighted by the inverse number of initially-followed SMIs and the coefficient is the marginal effect of one additional treated initially-followed SMI. Panel C uses the ads specification on the same intensive-margin follower-count sample, with the coefficient on assignment to receive the paid-for ads. Within each panel, Full sample reports the corresponding full analysis sample and Strong follower sample restricts to users who followed at least one strong SMI at baseline. The SMI specifications include the interaction controls generated by total initially-followed SMIs and use country and batch fixed effects, with total-influencer fixed effects in the intensive specification; their standard errors are permutation-based standard deviations read from the Batch 1 first-stage estimate files. The ads specification includes stratification-block fixed effects and heteroskedasticity-robust standard errors. Control-group means are computed among users with no ads assignment and no treated initially-followed SMI for Panels A and B, and among users not assigned to ads for Panel C. R2 and observations are computed from the corresponding original fixed-effects regressions. Significance stars: * p<0.10, ** p<0.05, *** p<0.01.}
+\endgroup
+\end{table}
