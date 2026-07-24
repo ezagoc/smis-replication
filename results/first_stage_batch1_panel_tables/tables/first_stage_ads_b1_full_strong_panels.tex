@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\caption{Average effect of ads treatment on number of ad retweets and SMI retweets, Batch 1}
+\label{tab:first_stage_ads_b1_full_strong_panels}
+\scriptsize
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{IHS (arcsinh)} & \multicolumn{2}{c}{log(y+1)} & \multicolumn{2}{c}{Dummy (y>0)} & \multicolumn{2}{c}{Chen-Roth} \\
+ & Ads & SMI & Ads & SMI & Ads & SMI & Ads & SMI \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A: Full sample}} \\
+Ads treatment & 0.002*** & -0.000 & 0.002*** & -0.000 & 0.003*** & -0.000 & 0.003*** & -0.000 \\
+ & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) & (0.000) \\
+Control-group mean & 0.0001 & 0.0017 & 0.0001 & 0.0013 & 0.0001 & 0.0014 & -0.9999 & -0.9981 \\
+R2 & 0.320 & 0.333 & 0.319 & 0.333 & 0.314 & 0.327 & 0.320 & 0.332 \\
+Observations & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: Strong follower sample}} \\
+Ads treatment & 0.004*** & 0.001 & 0.003*** & 0.001 & 0.004*** & 0.001 & 0.004*** & 0.002 \\
+ & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) & (0.001) \\
+Control-group mean & 0.0002 & 0.0033 & 0.0002 & 0.0026 & 0.0002 & 0.0024 & -0.9998 & -0.9962 \\
+R2 & 0.377 & 0.361 & 0.378 & 0.360 & 0.385 & 0.357 & 0.377 & 0.362 \\
+Observations & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\floatfoot{\textit{Notes:} Panel A reports the full ads/intensive-margin sample and Panel B restricts to users with at least one strong followed SMI. The ads specification estimates ads treatment with stratification-block fixed effects. Standard errors are heteroskedasticity-robust.}
+\end{table}

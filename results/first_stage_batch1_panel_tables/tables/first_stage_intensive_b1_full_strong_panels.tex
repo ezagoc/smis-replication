@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\caption{Sample-weighted average marginal effect of an additional initially-followed SMI being assigned to treatment on number of ad retweets and SMI retweets, Batch 1}
+\label{tab:first_stage_intensive_b1_full_strong_panels}
+\scriptsize
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{IHS (arcsinh)} & \multicolumn{2}{c}{log(y+1)} & \multicolumn{2}{c}{Dummy (y>0)} & \multicolumn{2}{c}{Chen-Roth} \\
+ & Ads & SMI & Ads & SMI & Ads & SMI & Ads & SMI \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A: Full sample}} \\
+Additional treated SMI & -0.001** & 0.001 & -0.001** & 0.001 & -0.001*** & 0.001 & -0.001** & 0.002 \\
+ & (0.000) & (0.001) & (0.000) & (0.001) & (0.000) & (0.001) & (0.000) & (0.001) \\
+Control-group mean & 0.0000 & 0.0003 & 0.0000 & 0.0003 & 0.0000 & 0.0003 & -1.0000 & -0.9996 \\
+R2 & 0.000 & 0.001 & 0.000 & 0.001 & 0.000 & 0.001 & 0.000 & 0.001 \\
+Observations & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 & 100690 \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: Strong follower sample}} \\
+Additional treated SMI & -0.004* & 0.005 & -0.003* & 0.004 & -0.005** & 0.003 & -0.005* & 0.005 \\
+ & (0.002) & (0.005) & (0.002) & (0.004) & (0.002) & (0.005) & (0.002) & (0.006) \\
+Control-group mean & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & -1.0000 & -1.0000 \\
+R2 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 & 0.003 \\
+Observations & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 & 17360 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\floatfoot{\textit{Notes:} Panel A reports the full intensive-margin sample and Panel B restricts to the strong-follower sample. Standard errors are permutation-based and are read from the existing Batch 1 first-stage estimate files. R2 and observations are computed from the corresponding original weighted fixed-effects regressions.}
+\end{table}
